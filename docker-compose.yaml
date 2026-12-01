@@ -1,0 +1,12 @@
+services:
+  db:
+    image: mysql:8.0
+    ports:
+      - "23306:3306"
+    environment:
+      - MYSQL_DATABASE=pixelforge
+      - MYSQL_ROOT_PASSWORD=rootpwd
+      - MYSQL_USER=dav
+      - MYSQL_PASSWORD=zWat0g04N52
+    volumes:
+      - "/Users/david/Programming/docker-data/pixelforge-assessment/mysql:/var/lib/mysql"
