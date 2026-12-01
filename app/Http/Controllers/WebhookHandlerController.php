@@ -22,7 +22,7 @@ class WebhookHandlerController extends Controller
         //
     }
     
-    public function __invoke(Request $request, ): JsonResponse {
+    public function __invoke(Request $request): JsonResponse {
         // Quick logging 😄
         Log::debug('Webhook response ', ['body' => $request->all(), 'headers' => $request->header()]);
 
@@ -104,6 +104,10 @@ class WebhookHandlerController extends Controller
 
     private function validateHeaderSignature(Request $request): array
     {
+        Log::debug("Validating header signature for the webhook", [
+            'header' => $request->header('Pixelforge-Signature'),
+        ]);
+
         // Verify against the raw body, before any JSON decoding.
         $payload = $request->getContent();
         $signature = [];
@@ -117,9 +121,16 @@ class WebhookHandlerController extends Controller
         $expected = hash_hmac('sha256', "{$timestamp}.{$payload}", config('services.pixelforge.secret'));
 
         if (! hash_equals($expected, $signature['v1'] ?? '') || abs(time() - $timestamp) > 300) {
+            Log::warning('Invalid Pixelforge signature for webhook', [
+                'expected' => $expected,
+                'received' => $signature['v1'] ?? '',
+                'timestamp' => $timestamp,
+                'current_time' => time(),
+            ]);
             abort(400, 'Invalid Pixelforge signature.');
         }
 
+        Log::debug('Pixelforge signature validated successfully');
         $event = json_decode($payload, true);
 
         return $event;
