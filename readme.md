@@ -1,7 +1,7 @@
-# AetherCanvas
+# ImageGen Web App
 
-AetherCanvas is a web app for creating images from text prompts and keeping track
-of generation activity and credit usage.
+ImageGen is a web app for creating images from text prompts and keeping track
+of generation activity and credit usage. It's based on PixelForge's image-generation API.
 
 ## Features
 
