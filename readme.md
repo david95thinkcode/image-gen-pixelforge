@@ -3,6 +3,16 @@
 ImageGen is a web app for creating images from text prompts and keeping track
 of generation activity and credit usage. It's based on PixelForge's image-generation API.
 
+![Main Page](./public/screenshots/main-page.png)
+
+## DEMO
+
+* Here's a quick screen recording of how it works ➡️  :
+    * part 1: [screen-recording-video](https://www.dropbox.com/scl/fi/zvi6u37otogp9lk2dlwye/step-1-generation-samples-2026-12-01-14-19-18.mp4?rlkey=3bnlhj3t2ddo0yu5hrh40siit&st=fpicepz4&dl=0).
+    * part 2: [screen-recording-video](https://www.dropbox.com/scl/fi/gml6lpr5eub418gus3fgu/step-2-generation-history.mp4?rlkey=m69z6defyfud3uf649gv8j79y&st=ow4ub2wo&dl=0).
+
+If you don't mind watching a longer demo, check this [demo video](https://www.dropbox.com/scl/fi/gml6lpr5eub418gus3fgu/step-2-generation-history.mp4?rlkey=m69z6defyfud3uf649gv8j79y&st=ow4ub2wo&dl=0).
+
 ## Features
 
 ### Sign in and account creation
@@ -30,6 +40,8 @@ of history.
 
 - **Page:** `/usage`
 
+![Usage or history](./public/screenshots/generation-history.gif)
+
 ### Credits
 
 View the current credit balance and select an amount of demo credits to add.
@@ -39,43 +51,10 @@ collect payment.
 
 - **Page:** `/credits`
 
-### Profile
+![Buying credit](./public/screenshots/add-credits.gif)
 
-Update your name and email address, resend an email verification message when
-needed, or delete your account.
+## Disclosure:
+* This demo app is for demonstration purposes only. It does not collect payment or provide real credits. The credit system is simulated for the demo.
+* This demo app does not implement a whole set of security measures for production use. At least it does includes basic security including user authentication, input validation and Webhook signature verification is implemented to ensure that the requests are coming from PixelForge's API.
+It is intended for demonstration purposes only but for production use, additional security measures should be implemented.
 
-- **Page:** `/settings/profile`
-
-### Security
-
-Change your password, set up two-factor authentication and recovery codes, and
-register or manage passkeys for passwordless sign-in.
-
-- **Page:** `/settings/security`
-
-### Appearance
-
-Choose light, dark, or system-matched appearance.
-
-- **Page:** `/settings/appearance`
-
-## Screenshots
-
-Add screenshots to `screenshots/` using the filenames below. The images will
-appear here once those files are added.
-
-### Sign in and account creation
-
-![Sign in and registration pages](screenshots/account-access.png)
-
-### Image generation
-
-![Image generation workspace](screenshots/image-generation.png)
-
-### Generation history and usage
-
-![Generation history and usage page](screenshots/generation-history.png)
-
-### Credits
-
-![Credits page](screenshots/credits.png)
